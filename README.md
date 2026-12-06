@@ -52,7 +52,14 @@ All four fired from a single attack pass, in kill-chain order:
 
 ### The attack from the victim's side
 
-[`simulation/phishing-lure.html`](simulation/phishing-lure.html) is a self-contained, clearly-labeled walkthrough of what the end user actually sees — the lure email with its phishing red flags annotated, the "Enable Content" trap, and the exact moment it becomes the `winword.exe → powershell.exe` telemetry that fires rule 100100. It closes the loop from victim view to defender view. Open the file in any browser (all entities are fictional; nothing is functional).
+What the end user actually sees — the lure email with its phishing red flags annotated, the "Enable Content" trap, and the exact moment it becomes the `winword.exe → powershell.exe` telemetry that fires rule 100100. It closes the loop from victim view to defender view:
+
+![Phishing lure — annotated end-user view](screenshots/05-phishing-lure-victim-view.png)
+
+- **Inline:** the image above renders directly on GitHub — nothing to click.
+- **Interactive version:** [`simulation/phishing-lure.html`](simulation/phishing-lure.html) is the same walkthrough as a self-contained page. Open it in any browser, or serve it live with GitHub Pages (see below). All companies, people and domains are fictional and nothing is functional.
+
+> **Serve the interactive page live:** repo **Settings → Pages → Build from branch → `main` / root → Save**. After a minute the page is at `https://<your-username>.github.io/soc-wazuh-phishing-lab/simulation/phishing-lure.html` — a link you can put on your resume.
 
 ---
 
@@ -111,7 +118,8 @@ soc-wazuh-phishing-lab/
     ├── 01-four-detections-firing.png
     ├── 02-mitre-attack-dashboard.png
     ├── 03-mitre-technique-mapping.png
-    └── 04-alert-evidence-masquerading.png
+    ├── 04-alert-evidence-masquerading.png
+    └── 05-phishing-lure-victim-view.png
 ```
 
 ---
