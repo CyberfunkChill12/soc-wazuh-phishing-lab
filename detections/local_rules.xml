@@ -1,0 +1,60 @@
+<!--
+  Custom Wazuh detection rules - phishing / endpoint intrusion chain
+  Deploy to: /var/ossec/etc/rules/local_rules.xml  (append this <group>)
+  Then:      sudo systemctl restart wazuh-manager
+
+  These rules fire on native Windows telemetry (no Sysmon required):
+    - Event ID 4688 (process creation, with command line) -> decoded by Wazuh rule 67027
+    - PowerShell 4104 (script-block logging)
+  Each custom rule is a child of base rule 67027 ("A process was created").
+-->
+<group name="phishing,">
+
+  <!-- 100100: An Office application spawned a command interpreter (macro execution) -->
+  <rule id="100100" level="12">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.parentProcessName" type="pcre2">(?i)(winword|excel|powerpnt|outlook|mspub)\.exe</field>
+    <field name="win.eventdata.newProcessName" type="pcre2">(?i)(powershell|pwsh|cmd|wscript|cscript|mshta)\.exe</field>
+    <description>Office app spawned a command interpreter - possible phishing macro execution</description>
+    <mitre>
+      <id>T1566.001</id>
+      <id>T1204.002</id>
+      <id>T1059.001</id>
+    </mitre>
+  </rule>
+
+  <!-- 100101: Suspicious PowerShell command line (encoding / download cradle / hidden window) -->
+  <rule id="100101" level="10">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(-enc |-encodedcommand|downloadstring|invoke-expression|iex |-nop |-w hidden|-windowstyle hidden)</field>
+    <description>Suspicious PowerShell command line (encoding, download, or hidden window)</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027</id>
+    </mitre>
+  </rule>
+
+  <!-- 100102: Persistence via Run key or scheduled task (command-line based) -->
+  <rule id="100102" level="10">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(reg.*add.*currentversion|schtasks.*create)</field>
+    <description>Possible persistence - Run key or scheduled task created</description>
+    <mitre>
+      <id>T1547.001</id>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
+
+  <!-- 100103: Host discovery / reconnaissance commands -->
+  <rule id="100103" level="6">
+    <if_sid>67027</if_sid>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\b(whoami|systeminfo|net (user|group|localgroup)|ipconfig /all|nltest)\b</field>
+    <description>Host discovery / reconnaissance command executed</description>
+    <mitre>
+      <id>T1082</id>
+      <id>T1033</id>
+      <id>T1087</id>
+    </mitre>
+  </rule>
+
+</group>
