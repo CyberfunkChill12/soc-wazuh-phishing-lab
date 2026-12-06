@@ -48,6 +48,8 @@ All four fired from a single attack pass, in kill-chain order:
 
 ![Four custom detections firing in order](screenshots/01-four-detections-firing.png)
 
+**The exact PowerShell commands I ran — and why each one fires its rule — are documented in [`simulation/ATTACK-COMMANDS.md`](simulation/ATTACK-COMMANDS.md).**
+
 ---
 
 ## MITRE ATT&CK coverage
@@ -96,7 +98,8 @@ soc-wazuh-phishing-lab/
 ├── telemetry/
 │   └── enable-windows-logging.ps1   # enables 4688 + 4104 on the endpoint
 ├── simulation/
-│   └── attack-simulation.ps1        # benign kill-chain simulation (isolated lab only)
+│   ├── attack-simulation.ps1        # benign kill-chain simulation (isolated lab only)
+│   └── ATTACK-COMMANDS.md           # exact commands run, mapped to the rule each fires
 ├── investigations/
 │   └── INC-0001-report.md           # full incident report + investigation
 └── screenshots/
