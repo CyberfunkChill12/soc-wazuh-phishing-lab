@@ -50,6 +50,10 @@ All four fired from a single attack pass, in kill-chain order:
 
 **The exact PowerShell commands I ran — and why each one fires its rule — are documented in [`simulation/ATTACK-COMMANDS.md`](simulation/ATTACK-COMMANDS.md).**
 
+### The attack from the victim's side
+
+[`simulation/phishing-lure.html`](simulation/phishing-lure.html) is a self-contained, clearly-labeled walkthrough of what the end user actually sees — the lure email with its phishing red flags annotated, the "Enable Content" trap, and the exact moment it becomes the `winword.exe → powershell.exe` telemetry that fires rule 100100. It closes the loop from victim view to defender view. Open the file in any browser (all entities are fictional; nothing is functional).
+
 ---
 
 ## MITRE ATT&CK coverage
@@ -99,7 +103,8 @@ soc-wazuh-phishing-lab/
 │   └── enable-windows-logging.ps1   # enables 4688 + 4104 on the endpoint
 ├── simulation/
 │   ├── attack-simulation.ps1        # benign kill-chain simulation (isolated lab only)
-│   └── ATTACK-COMMANDS.md           # exact commands run, mapped to the rule each fires
+│   ├── ATTACK-COMMANDS.md           # exact commands run, mapped to the rule each fires
+│   └── phishing-lure.html           # end-user view of the lure (annotated, fictional)
 ├── investigations/
 │   └── INC-0001-report.md           # full incident report + investigation
 └── screenshots/
